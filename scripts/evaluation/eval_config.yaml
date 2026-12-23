@@ -1,0 +1,6 @@
+seed: 2024
+save_intermediate_data: true
+save_metric_score: true
+use_remote_retriever: true
+framework: sgl_remote
+metrics: [em, f1, acc, precision, recall]

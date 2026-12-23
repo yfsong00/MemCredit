@@ -1,0 +1,56 @@
+[build-system]
+requires = [
+    "setuptools>=61.0",
+    "wheel"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memcredit"
+dynamic = ["version"]
+
+description = "MemCredit: Memory-potential credit assignment for recurrent search agents"
+license = {text = "Apache-2.0"}
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.10"
+
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yfsong00/MemCredit"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+isort = {known-first-party = ["verl", "memsearcher", "flashrag", "recurrent"]}
+select = [
+    "E",
+    "F",
+    "UP",
+    "B",
+    "I",
+    "G",
+]
+ignore = [
+    "F405", "F403",
+    "E731",
+    "B007",
+    "UP032",
+    "G004",
+    "UP045",
+    "UP035",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = {file = "verl/version/version"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["verl*", "memsearcher*", "flashrag*", "recurrent*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.yml", "*.json", "*.j2", "version/*", "**/*.yaml"]

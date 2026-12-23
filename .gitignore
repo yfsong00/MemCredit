@@ -1,0 +1,55 @@
+# byte-compiled / build
+__pycache__/
+*.py[cod]
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# editors / OS
+.vscode
+.idea
+.DS_Store
+
+# experiment outputs / logs (do NOT commit)
+wandb/
+tensorboard_log/
+*.log
+outputs/
+output/
+checkpoints/
+eval/
+scripts/serving/output/
+scripts/evaluation/output/
+scripts/evaluation/data/
+
+# large artifacts
+*.whl
+*.pdf
+*.index
+*.faiss
+
+data/*/*.jsonl
+data/nq_hotpotqa/
+corpus-large/
+*.parquet
+*.safetensors
+*.pt
+
+.env
+.ssh/
+*.pem
+*.key
+notebooks/
+uv.lock
