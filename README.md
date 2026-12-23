@@ -1,6 +1,8 @@
 # MemCredit
 
-MemCredit(also called Messi in version of arxiv) adds per-turn memory credit to [MemSearcher](https://github.com/icip-cas/MemSearcher/tree/83a3bea2ced35faeb63748272c8b98b6e55399e6). The frozen GRPO reference model scores each gold answer alias given the question and memory. The highest mean answer-token log probability defines the memory potential.
+[Project page](https://luo-yihong.github.io/Messi/) · [Paper on arXiv](https://arxiv.org/abs/2612.34425)
+
+MemCredit (called Messi in the paper) adds per-turn memory credit to [MemSearcher](https://github.com/icip-cas/MemSearcher/tree/83a3bea2ced35faeb63748272c8b98b6e55399e6). The frozen GRPO reference model scores each gold answer alias given the question and memory. The highest mean answer-token log probability defines the memory potential.
 
 ## Setup
 
@@ -43,14 +45,16 @@ pip install 'sglang[all]==0.4.9'
 MODEL_PATH=checkpoints/MemCredit-Qwen2.5-3B-Instruct/global_step_662 PORT=30000 bash launch_server.sh
 ```
 
-In the training environment, run the following command with both services online.
+In the training environment, run the following command with both services online. Set `MAX_TURNS=20` to use the evaluation budget reported in Table 3 of the paper. The script defaults to 5 turns.
 
 ```bash
-GENERATOR_MODEL=checkpoints/MemCredit-Qwen2.5-3B-Instruct/global_step_662 \
+MAX_TURNS=20 GENERATOR_MODEL=checkpoints/MemCredit-Qwen2.5-3B-Instruct/global_step_662 \
   SGL_REMOTE_URL=http://127.0.0.1:30000 RETRIEVER_URL=http://127.0.0.1:8000/search bash eval.sh
 ```
 
 Results for NQ, TriviaQA, PopQA, HotpotQA, 2WikiMultihopQA, MuSiQue, and Bamboogle are saved under `eval/`. Set `DATASETS="nq popqa"` to run a subset.
+
+To calculate macro exact match (%) as in Table 1, average the `em` values from the seven dataset-specific `metric_score.txt` files and multiply by 100. Training-time validation reports a separate, format-aware F1 reward.
 
 ## Acknowledgments
 
