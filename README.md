@@ -1,8 +1,6 @@
 # MemCredit
 
-MemCredit adds per-turn memory credit to [MemSearcher](https://github.com/icip-cas/MemSearcher/tree/83a3bea2ced35faeb63748272c8b98b6e55399e6). The frozen GRPO reference model scores each gold answer alias given the question and memory. The highest mean answer-token log probability defines the memory potential.
-
-For each search turn, MemCredit computes the change in potential, centers gains by question and turn, scales them by the batch MAD multiplied by 1.4826, and projects each group to zero sum within `[-2, 2]`. It adds the resulting credit times λ to the GRPO advantage on policy-generated tokens. The [method implementation](memsearcher/memcredit) also contains the answer parser used in training and evaluation.
+MemCredit(also called Messi in version of arxiv) adds per-turn memory credit to [MemSearcher](https://github.com/icip-cas/MemSearcher/tree/83a3bea2ced35faeb63748272c8b98b6e55399e6). The frozen GRPO reference model scores each gold answer alias given the question and memory. The highest mean answer-token log probability defines the memory potential.
 
 ## Setup
 
